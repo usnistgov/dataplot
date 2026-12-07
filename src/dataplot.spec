@@ -1,5 +1,5 @@
 Name:		dataplot
-Version:	20261112
+Version:	20261207
 Release:	1%{?dist}
 Summary:	Scientific visualization, statistical analysis, and non-linear modeling
 Group:		Applications/Engineering
@@ -8,8 +8,11 @@ URL:		https://www.itl.nist.gov/div898/software/dataplot/
 #Source:		ftp://ftp.nist.gov/pub/dataplot/unix/dataplot-%{version}.tar.gz
 #Source:		dataplot-%{version}.tar.gz
 Source:		https://www.itl.nist.gov/div898/software/dataplot/ftp/unix/dataplot-%{version}.tar.gz
+# 12/03/2026: specify libX11 and libX11-devel, Fedora 43 appears to be
+#             case sensitive for this
 BuildRequires:	gcc-gfortran
-BuildRequires:	libx11, libx11-devel, libXft-devel
+#BuildRequires:	libx11, libx11-devel, libXft-devel
+BuildRequires:	libX11, libX11-devel, libXft-devel
 BuildRequires:	gd-devel, libpng, libjpeg, libtiff, zlib, freetype, readline-devel, cairo-devel, xclip
 
 
